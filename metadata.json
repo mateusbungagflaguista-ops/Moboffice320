@@ -1,0 +1,29 @@
+{
+  "name": "Lumina Office Pro - Angola",
+  "description": "Suíte de produtividade completa e offline. Crie documentos, folhas de cálculo e apresentações com inteligência artificial integrada.",
+  "version": "1.0.0",
+  "author": "Lumina Tech",
+  "permissions": [
+    "camera",
+    "microphone",
+    "storage",
+    "network_state"
+  ],
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "android": {
+    "minSdkVersion": 21,
+    "targetSdkVersion": 34,
+    "permissions": [
+      "android.permission.CAMERA",
+      "android.permission.WRITE_EXTERNAL_STORAGE"
+    ]
+  },
+  "ios": {
+    "bundleIdentifier": "com.lumina.office.pro",
+    "cameraUsageDescription": "Precisamos da câmara para digitalizar documentos.",
+    "microphoneUsageDescription": "Necessário para ditado de voz nos documentos."
+  }
+}
