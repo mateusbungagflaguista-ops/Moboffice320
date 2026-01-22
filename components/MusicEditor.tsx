@@ -47,7 +47,7 @@ const MusicEditor: React.FC<{ content: string; onChange: (v: string) => void }> 
         
         {/* Claves e Modos */}
         <div className="space-y-3">
-          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Configuração</label>
+          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">A Clave do Mambo</label>
           <div className="flex gap-2">
             {Object.entries(symbols.clefs).map(([k, s]) => (
               <button 
@@ -63,14 +63,14 @@ const MusicEditor: React.FC<{ content: string; onChange: (v: string) => void }> 
               onClick={() => setIsRestMode(!isRestMode)}
               className={`flex-1 rounded-xl font-bold text-[10px] uppercase tracking-tighter transition-all border ${isRestMode ? 'bg-amber-500 border-amber-600 text-white shadow-inner' : 'bg-white border-slate-200 text-slate-500'}`}
             >
-              {isRestMode ? 'Modo Pausa ATIVO' : 'Inserir Notas'}
+              {isRestMode ? 'Modo Pausa: ACTIVO' : 'Soltar Notas'}
             </button>
           </div>
         </div>
 
         {/* Figuras e Acidentes */}
         <div className="space-y-3">
-          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Duração e Acidentes</label>
+          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Ritmo e Temperos</label>
           <div className="flex gap-2">
             <div className="flex bg-white rounded-xl p-1 border border-slate-200 shadow-sm overflow-x-auto custom-scrollbar">
               {Object.entries(symbols.figures).map(([k, s]) => (
@@ -118,33 +118,28 @@ const MusicEditor: React.FC<{ content: string; onChange: (v: string) => void }> 
               onClick={() => pop(i)}
               className="relative w-12 group/note flex justify-center"
             >
-              {/* Acidente visual */}
               {n.a && (
                 <span className="absolute -left-4 text-2xl text-slate-700" style={{ top: `${45 - (n.p * 7)}px` }}>
                   {symbols.accidentals[n.a as keyof typeof symbols.accidentals]}
                 </span>
               )}
-              {/* Nota ou Pausa */}
               <div 
                 className={`absolute text-6xl transition-all cursor-pointer ${n.r ? 'text-amber-600' : 'text-slate-900'} group-hover/note:text-red-500 group-hover/note:scale-110`}
                 style={{ top: `${30 - (n.p * 7)}px` }}
               >
                 {n.r ? symbols.rests[n.d as keyof typeof symbols.rests] : symbols.figures[n.d as keyof typeof symbols.figures]}
               </div>
-              {/* Linhas suplementares se necessário */}
               {Math.abs(n.p) > 5 && (
                 <div className="absolute w-8 h-[1.5px] bg-slate-400" style={{ top: `${75 - (n.p * 7)}px` }} />
               )}
             </div>
           ))}
 
-          {/* Área clicável para novas notas */}
           <div 
             className="flex-1 h-full min-w-[200px]"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               const y = e.clientY - rect.top;
-              // Mapeia o clique para a altura da nota (pitch)
               const pitch = Math.round((rect.height / 2 - y) / 7);
               add(pitch);
             }}
@@ -154,14 +149,14 @@ const MusicEditor: React.FC<{ content: string; onChange: (v: string) => void }> 
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="glass p-4 rounded-2xl border border-white/5">
-          <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-2">Dinâmicas Disponíveis</p>
+          <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-2">Volume do Txilo</p>
           <div className="flex gap-4 text-2xl text-slate-500 italic font-serif">
             {Object.values(symbols.dynamics).map((d, i) => <span key={i} className="hover:text-blue-400 cursor-pointer">{d}</span>)}
           </div>
         </div>
         <div className="flex items-center justify-center p-4">
           <p className="text-center text-slate-400 text-xs italic">
-            "A música exprime o que não pode ser dito e sobre o qual é impossível ficar calado."<br/>
+            "A nossa música é a nossa alma. Toca esse Semba com garra!"<br/>
             <span className="font-bold">— Lumina Maestro AO</span>
           </p>
         </div>

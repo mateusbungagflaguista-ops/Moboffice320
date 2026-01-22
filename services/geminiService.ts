@@ -1,19 +1,19 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 
-// Always use { apiKey: process.env.API_KEY }
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const luminaTransform = async (input: string, context: string) => {
   try {
-    // Use gemini-3-flash-preview for basic/intermediate text tasks
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
-      contents: `Você é o motor do Lumina Office. Transforme o input abaixo conforme o contexto: ${context}. 
+      contents: `Você é o motor do Lumina Kumbu Office, uma suíte de produtividade focada no mercado de Angola. 
+      Contexto Cultural: Angola (Moeda: Kwanza AOA, Imposto: IVA 14%, Localização: Luanda e províncias).
+      Use termos como 'Ficheiro', 'Folha de Cálculo', 'Txilo' (projeto/estilo) quando apropriado.
+      Transforme o input conforme o pedido: ${context}. 
       Retorne apenas o conteúdo final formatado em Markdown ou JSON conforme apropriado.
       Input: ${input}`,
     });
-    // Access .text property directly, do not call as a function
     return response.text || input;
   } catch (error) {
     console.error(error);
@@ -28,11 +28,10 @@ export const classifyAndExtract = async (fileData: string) => {
       contents: {
         parts: [
           { inlineData: { mimeType: "image/jpeg", data: fileData.split(',')[1] } },
-          { text: "Extraia o conteúdo desta imagem. Se for uma tabela, retorne como JSON de matriz. Se for texto, Markdown. Se for música, notação simplificada." }
+          { text: "Extraia o conteúdo desta imagem para o contexto angolano. Se for fatura, identifique NIF e IVA. Retorne JSON ou Markdown." }
         ]
       }
     });
-    // Access .text property directly
     return response.text || "";
   } catch {
     return "";

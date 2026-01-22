@@ -34,9 +34,9 @@ const SpreadsheetEditor: React.FC<{ content: string; onChange: (v: string) => vo
   return (
     <div className="w-full overflow-auto bg-white border border-slate-100 rounded-xl custom-scrollbar no-print">
       <div className="bg-slate-50 p-2 border-b border-slate-200 flex items-center gap-4">
-        <div className="text-[10px] font-black text-slate-400 uppercase ml-2">Barra de Fórmulas</div>
+        <div className="text-[10px] font-black text-slate-400 uppercase ml-2 tracking-tighter">Barra de Contas</div>
         <div className="h-4 w-px bg-slate-200" />
-        <input className="bg-white border border-slate-200 rounded px-2 py-1 text-xs w-full max-w-md focus:ring-1 focus:ring-blue-500 outline-none" placeholder="Ex: =100*1.14 (IVA Angola)" />
+        <input className="bg-white border border-slate-200 rounded px-2 py-1 text-xs w-full max-w-md focus:ring-1 focus:ring-yellow-500 outline-none" placeholder="Ex: =5000*1.14 (Valor com IVA de Angola)" />
       </div>
       <table className="w-full border-collapse">
         <thead>
@@ -51,10 +51,10 @@ const SpreadsheetEditor: React.FC<{ content: string; onChange: (v: string) => vo
         </thead>
         <tbody>
           {data.map((row, r) => (
-            <tr key={r} className="hover:bg-blue-50/30 transition-colors">
+            <tr key={r} className="hover:bg-yellow-50/30 transition-colors">
               <td className="bg-slate-50 border border-slate-200 text-[9px] text-center text-slate-400 font-medium">{r + 1}</td>
               {row.map((cell, c) => (
-                <td key={c} className="border border-slate-200 p-0 focus-within:bg-blue-50/50 transition-all">
+                <td key={c} className="border border-slate-200 p-0 focus-within:bg-yellow-50/50 transition-all">
                   <input
                     type="text"
                     defaultValue={cell}
